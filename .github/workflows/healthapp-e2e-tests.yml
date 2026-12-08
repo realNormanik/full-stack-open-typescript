@@ -6,7 +6,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     
     steps:
     - name: Checkout code
@@ -30,7 +30,10 @@ jobs:
       run: |
         npm start &
         echo $! > server.pid
-        sleep 3
+        for i in $(seq 1 30); do
+          curl -s http://localhost:3000/hello && break
+          sleep 1
+        done
     
     - name: Install test dependencies
       working-directory: ./healthapp-tests
