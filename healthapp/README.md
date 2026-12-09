@@ -90,7 +90,7 @@ This section summarizes each implemented feature or requirement from the course:
 ### 9.3: Command line
 
 - Extended both calculators to accept command-line arguments
-- Added `utils.ts` with the helper functions `isNotNumber` and `parseNumbers`, imported with `import { parseNumbers } from './utils.ts'`
+- Added `utils.ts` with the helper functions `isNotNumber` and `parseNumbers`, imported with `import { parseNumbers } from "./utils.ts"`
 - Implemented error handling for:
   - Missing or wrong number of inputs
   - Malformatted inputs (non-numeric values)
