@@ -143,7 +143,7 @@ The app is available at [http://localhost:5173](http://localhost:5173).
 ## 🚀 Demo
 
 You can view a working version of the project here:
-👉 [Vercel](https://vercel.app/)
+👉 [Vercel]()
 
 ## 🧠 Notes
 
