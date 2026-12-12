@@ -1,6 +1,6 @@
-import { type Request, type Response, type NextFunction } from 'express';
-import { NewEntrySchema } from './types.ts';
-import { z } from 'zod';
+import { type Request, type Response, type NextFunction } from "express";
+import { NewEntrySchema } from "./types.ts";
+import { z } from "zod";
 
 export const newDiaryParser = (req: Request, _res: Response, next: NextFunction) => {
   try {
@@ -8,7 +8,7 @@ export const newDiaryParser = (req: Request, _res: Response, next: NextFunction)
     next();
   } catch (error: unknown) {
     next(error);
-  }
+  };
 };
 
 export const errorMiddleware = (error: unknown, _req: Request, res: Response, next: NextFunction) => {
@@ -16,5 +16,5 @@ export const errorMiddleware = (error: unknown, _req: Request, res: Response, ne
     res.status(400).send({ error: error.issues });
   } else {
     next(error);
-  }
+  };
 };
