@@ -1,7 +1,7 @@
 import axios from "axios";
 import type { DiaryEntry, NewDiaryEntry, NonSensitiveDiaryEntry } from "../types";
 
-const baseUrl = `${import.meta.env.VITE_API_URL}/api/diaries`;
+const baseUrl = `${import.meta.env.VITE_API_URL ?? "http://localhost:3001"}/api/diaries`;
 
 export const getAllDiaries = async (): Promise<NonSensitiveDiaryEntry[]> => {
   const response = await axios.get<NonSensitiveDiaryEntry[]>(baseUrl);

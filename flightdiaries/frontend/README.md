@@ -13,25 +13,25 @@ The project is organized following the recommended structure for Full Stack Open
 
 ```
 frontend/
-  ├── public/
-  │   └── favicon.ico
-  ├── src/
-  │   ├── App.tsx
-  │   ├── index.css
-  │   ├── main.tsx
-  │   ├── types.ts
-  │   └── services/
-  │       └── diaryService.ts
-  ├── .gitignore
-  ├── eslint.config.js
-  ├── index.html
-  ├── package-lock.json
-  ├── package.json
-  ├── README.md
-  ├── tsconfig.app.json
-  ├── tsconfig.json
-  ├── tsconfig.node.json
-  └── vite.config.ts
+├── public/
+│   └── favicon.ico
+├── src/
+│   ├── App.tsx
+│   ├── index.css
+│   ├── main.tsx
+│   ├── types.ts
+│   └── services/
+│       └── diaryService.ts
+├── .gitignore
+├── eslint.config.js
+├── index.html
+├── package-lock.json
+├── package.json
+├── README.md
+├── tsconfig.app.json
+├── tsconfig.json
+├── tsconfig.node.json
+└── vite.config.ts
 ```
 
 All course materials for the "Flight diaries" exercises **9.19.–9.22.** are located inside the `flightdiaries/frontend` folder. The backend in `flightdiaries/backend` was already implemented in the previous chapter.
@@ -206,7 +206,7 @@ The app is available at [http://localhost:5173](http://localhost:5173). The back
 ## 🚀 Demo
 
 You can view a working version of the project here:
-👉 [Vercel]()
+👉 [Vercel](https://part9-flightdiaries-frontend.vercel.app/)
 
 ## 🧠 Notes
 

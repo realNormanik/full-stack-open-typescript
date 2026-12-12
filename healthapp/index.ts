@@ -66,6 +66,7 @@ app.listen(PORT, (error?: Error) => {
   if (error) {
     console.error(`Failed to start server on port ${PORT}:`, error.message);
     process.exit(1);
-  }
+  };
+
   console.log(`Server running on port ${PORT}`);
 });

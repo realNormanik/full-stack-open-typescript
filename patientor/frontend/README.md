@@ -226,6 +226,11 @@ npm test
 
 The same tests are configured to run in GitHub Actions on every push to `main` or `master`.
 
+## 🚀 Demo
+
+You can view a working version of the project here:
+👉 [Vercel](https://part9-patientor-frontend.vercel.app/)
+
 ## 🧠 Notes
 
 - The `Entry` types are copied from the backend, so the frontend and the backend use the same type definitions.

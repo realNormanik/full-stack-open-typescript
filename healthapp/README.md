@@ -12,27 +12,17 @@ This project implements a simple health-related API using **TypeScript**, **Node
 The project is organized following the recommended structure for Full Stack Open submissions:
 
 ```
-.
-├── .github/
-│   └── workflows/
-│       └── healthapp-e2e-tests.yml
-├── .gitignore
-├── flightdiaries
-├── patientor
-├── patientor-api-tests
-├── patientor-tests
-├── healthapp-tests
-└── healthapp/
-    ├── .gitignore
-    ├── bmiCalculator.ts
-    ├── eslint.config.mjs
-    ├── exerciseCalculator.ts
-    ├── index.ts
-    ├── package-lock.json
-    ├── package.json
-    ├── README.md
-    ├── tsconfig.json
-    └── utils.ts
+healthapp/
+├── .keep
+├── bmiCalculator.ts
+├── eslint.config.mjs
+├── exerciseCalculator.ts
+├── index.ts
+├── package-lock.json
+├── package.json
+├── README.md
+├── tsconfig.json
+└── utils.ts
 ```
 
 All course materials for the "Health App" exercises **9.1.–9.8.** are located inside the `healthapp` folder.

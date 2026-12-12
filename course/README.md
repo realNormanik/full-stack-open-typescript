@@ -13,28 +13,29 @@ The project is organized following the recommended structure for Full Stack Open
 
 ```
 course/
-  ├── public/
-      └── icon.ico
-  ├── src/
-  │   ├── components/
-  │   │   ├── Content.tsx
-  │   │   ├── Header.tsx
-  │   │   ├── Part.tsx
-  │   │   └── Total.tsx
-  │   ├── App.tsx
-  │   ├── main.tsx
-  │   ├── styles.css
-  │   └── types.ts
-  ├── .gitignore
-  ├── eslint.config.js
-  ├── index.html
-  ├── package-lock.json
-  ├── package.json
-  ├── README.md
-  ├── tsconfig.app.json
-  ├── tsconfig.json
-  ├── tsconfig.node.json
-  └── vite.config.ts
+├── public/
+│   └── icon.ico
+├── src/
+│   ├── components/
+│   │   ├── Content.tsx
+│   │   ├── Footer.tsx
+│   │   ├── Header.tsx
+│   │   ├── Part.tsx
+│   │   └── Total.tsx
+│   ├── App.tsx
+│   ├── main.tsx
+│   ├── styles.css
+│   └── types.ts
+├── .gitignore
+├── eslint.config.js
+├── index.html
+├── package-lock.json
+├── package.json
+├── README.md
+├── tsconfig.app.json
+├── tsconfig.json
+├── tsconfig.node.json
+└── vite.config.ts
 ```
 
 All course materials for the "Course" exercises **9.17.–9.18.** are located inside the `course` folder.
@@ -143,7 +144,7 @@ The app is available at [http://localhost:5173](http://localhost:5173).
 ## 🚀 Demo
 
 You can view a working version of the project here:
-👉 [Vercel]()
+👉 [Vercel](https://part9-course.vercel.app/)
 
 ## 🧠 Notes
 
