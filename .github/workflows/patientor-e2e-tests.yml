@@ -33,6 +33,8 @@ jobs:
     - name: Build patientor frontend
       working-directory: ./patientor/frontend
       run: npm run build
+      env:
+        VITE_API_URL: http://localhost:3001
 
     - name: Start patientor frontend preview
       working-directory: ./patientor/frontend
