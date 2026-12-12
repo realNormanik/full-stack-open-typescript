@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  /* Manrope for headings (geometric, confident), Source Sans 3 for body text (readable, neutral) */
+  --font-heading: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Light theme: warm white surfaces, deep teal accent */
+  --color-background: oklch(98% 0.005 95);
+  --color-panel: oklch(100% 0 0);
+  --color-soft: oklch(95.5% 0.01 95);
+  --color-foreground: oklch(24% 0.025 200);
+  --color-muted: oklch(50% 0.025 200);
+  --color-line: oklch(90% 0.01 95);
+
+  --color-brand: oklch(48% 0.09 190);
+  --color-brand-ink: oklch(38% 0.08 190);
+  --color-brand-soft: oklch(94% 0.035 190);
+  --color-on-brand: oklch(99% 0.005 190);
+
+  --shadow-soft: 0 1px 2px oklch(24% 0.03 200 / 0.06),
+    0 10px 24px -14px oklch(24% 0.03 200 / 0.18);
+}
+
+/* Dark theme: deep slate-teal surfaces, light mint accent */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: oklch(18% 0.012 200);
+    --color-panel: oklch(22% 0.015 200);
+    --color-soft: oklch(27% 0.018 200);
+    --color-foreground: oklch(94% 0.008 95);
+    --color-muted: oklch(71% 0.02 200);
+    --color-line: oklch(32% 0.02 200);
+
+    --color-brand: oklch(77% 0.1 185);
+    --color-brand-ink: oklch(85% 0.09 185);
+    --color-brand-soft: oklch(30% 0.045 190);
+    --color-on-brand: oklch(18% 0.03 200);
+
+    --shadow-soft: 0 1px 2px oklch(0% 0 0 / 0.4);
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-background font-sans text-base leading-relaxed text-foreground antialiased sm:text-lg;
+  }
+
+  h1,
+  h2 {
+    @apply m-0 font-heading break-words text-foreground;
+  }
+
+  h1 {
+    @apply text-2xl font-extrabold tracking-tight sm:text-4xl;
+  }
+
+  h2 {
+    @apply text-base font-bold tracking-tight sm:text-xl;
+  }
+
+  p,
+  ul {
+    @apply m-0;
+  }
+
+  ul {
+    @apply list-none p-0;
+  }
+
+  ::selection {
+    @apply bg-brand-soft text-brand-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+/* Layout */
+@utility shell {
+  @apply flex min-h-screen flex-col;
+}
+
+@utility site-header {
+  @apply border-b border-line bg-panel;
+}
+
+@utility site-header-inner {
+  @apply mx-auto w-full max-w-3xl py-6 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] sm:px-8 sm:py-12;
+}
+
+@utility wrap {
+  @apply mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 py-5 pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1.25rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] sm:gap-6 sm:px-8 sm:py-10;
+}
+
+/* Course parts */
+@utility parts {
+  @apply flex flex-col gap-3 sm:gap-4;
+}
+
+@utility part {
+  @apply flex flex-col gap-2.5 rounded-2xl border border-l-4 border-line border-l-brand bg-panel p-4 shadow-soft transition-colors hover:border-brand/40 hover:border-l-brand sm:gap-3 sm:p-6;
+}
+
+@utility part-head {
+  @apply flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4;
+}
+
+@utility badge {
+  @apply inline-flex items-center rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand-ink tabular-nums;
+}
+
+@utility part-text {
+  @apply text-base text-muted;
+}
+
+@utility part-meta {
+  @apply flex flex-wrap items-baseline gap-x-2 gap-y-1 text-base text-muted;
+}
+
+@utility part-label {
+  @apply font-semibold text-foreground;
+}
+
+@utility part-link {
+  @apply inline-flex min-h-11 items-center font-medium break-all text-brand underline underline-offset-4 transition-colors hover:text-brand-ink;
+}
+
+@utility tag-list {
+  @apply flex flex-wrap gap-2;
+}
+
+@utility tag {
+  @apply rounded-md bg-soft px-2.5 py-1 text-sm font-semibold text-foreground;
+}
+
+/* Total */
+@utility total {
+  @apply flex items-center justify-between gap-3 rounded-2xl bg-brand px-4 py-3.5 text-on-brand shadow-soft sm:gap-4 sm:px-6 sm:py-5;
+}
+
+@utility total-label {
+  @apply font-heading text-sm font-semibold sm:text-lg;
+}
+
+@utility total-value {
+  @apply font-heading text-xl font-extrabold tabular-nums sm:text-3xl;
+}
+
+@utility u1 {
+  @apply flex flex-col items-center;
+}

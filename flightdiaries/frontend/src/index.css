@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography: Sora for headings (clear, technical, modern), Inter for text and forms */
+  --font-heading: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Light theme: cool white surfaces, navy ink, sky-blue accent */
+  --color-canvas: oklch(97.5% 0.006 245);
+  --color-surface: oklch(100% 0 0);
+  --color-sunken: oklch(95.5% 0.01 245);
+  --color-border: oklch(90% 0.012 245);
+
+  --color-ink: oklch(25% 0.045 255);
+  --color-ink-muted: oklch(52% 0.03 255);
+
+  --color-accent: oklch(54% 0.19 255);
+  --color-accent-strong: oklch(46% 0.19 255);
+  --color-accent-tint: oklch(94% 0.035 250);
+  --color-on-accent: oklch(99% 0.005 250);
+
+  --color-alert: oklch(52% 0.2 25);
+  --color-alert-tint: oklch(96% 0.03 25);
+
+  --shadow-soft: 0 1px 2px oklch(25% 0.05 255 / 0.06),
+    0 8px 24px -12px oklch(25% 0.05 255 / 0.12);
+
+  --animate-fade-up: fade-up 220ms ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Dark theme: midnight navy surfaces, bright sky accent */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: oklch(16% 0.025 260);
+    --color-surface: oklch(20% 0.03 260);
+    --color-sunken: oklch(24% 0.03 260);
+    --color-border: oklch(31% 0.03 260);
+
+    --color-ink: oklch(95% 0.01 250);
+    --color-ink-muted: oklch(72% 0.025 255);
+
+    --color-accent: oklch(74% 0.13 245);
+    --color-accent-strong: oklch(82% 0.11 245);
+    --color-accent-tint: oklch(30% 0.06 255);
+    --color-on-accent: oklch(17% 0.04 260);
+
+    --color-alert: oklch(76% 0.14 25);
+    --color-alert-tint: oklch(28% 0.06 25);
+
+    --shadow-soft: 0 1px 2px oklch(0% 0 0 / 0.35);
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-canvas font-sans text-base leading-relaxed text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply m-0 font-heading text-ink;
+  }
+
+  h2 {
+    @apply text-xl font-semibold tracking-tight;
+  }
+
+  h3 {
+    @apply text-base font-semibold;
+  }
+
+  ul {
+    @apply m-0 list-none p-0;
+  }
+
+  fieldset {
+    @apply m-0 min-w-0 border-0 p-0;
+  }
+
+  button {
+    @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  ::selection {
+    @apply bg-accent-tint text-accent-strong;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+/* Layout */
+@utility shell {
+  @apply flex min-h-screen flex-col;
+}
+
+@utility header-bar {
+  @apply border-b border-border bg-surface;
+}
+
+@utility header-inner {
+  @apply mx-auto flex w-full max-w-3xl items-center px-4 py-3 sm:px-8 sm:py-4;
+}
+
+@utility logo {
+  @apply inline-flex items-center gap-3 font-heading text-lg font-semibold tracking-tight;
+}
+
+@utility logo-mark {
+  @apply grid size-9 place-items-center rounded-full bg-accent text-on-accent;
+
+  & svg {
+    @apply size-5;
+  }
+}
+
+@utility wrap {
+  @apply mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-6 sm:gap-10 sm:px-8 sm:py-12;
+}
+
+@utility block-section {
+  @apply flex flex-col gap-4;
+}
+
+/* Form card */
+@utility form-card {
+  @apply flex flex-col gap-6 rounded-2xl border border-border bg-surface p-4 shadow-soft sm:p-7;
+}
+
+@utility alert-box {
+  @apply animate-fade-up rounded-lg border border-alert/30 bg-alert-tint px-4 py-3 text-sm font-medium text-alert;
+}
+
+@utility field {
+  @apply flex flex-col gap-2;
+}
+
+@utility field-label {
+  @apply text-sm font-medium text-ink;
+}
+
+@utility text-field {
+  @apply w-full min-h-11 min-w-0 appearance-none rounded-lg border border-border bg-canvas px-3.5 py-2.5 text-base text-ink transition sm:text-sm placeholder:text-ink-muted/70 hover:border-ink-muted/50 focus-visible:border-accent focus-visible:ring-3 focus-visible:ring-accent/25 focus-visible:outline-none sm:max-w-xs;
+
+  &::-webkit-date-and-time-value {
+    @apply text-left;
+  }
+}
+
+@utility choice-group {
+  @apply flex flex-wrap gap-2;
+}
+
+@utility choice {
+  @apply inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-border bg-canvas px-4 py-2 text-sm font-medium text-ink-muted capitalize transition-colors select-none hover:border-ink-muted/50 hover:text-ink;
+
+  &:has(input:checked) {
+    @apply border-accent bg-accent-tint text-accent-strong;
+  }
+
+  &:has(input:focus-visible) {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@utility choice-emoji {
+  @apply mr-2 text-lg leading-none not-italic;
+}
+
+@utility btn-submit {
+  @apply inline-flex min-h-11 items-center justify-center self-stretch rounded-lg bg-accent px-5 py-2.5 text-sm sm:self-start font-semibold text-on-accent transition-colors hover:bg-accent-strong;
+}
+
+/* Entries */
+@utility entry-list {
+  @apply flex flex-col gap-3;
+}
+
+@utility entry {
+  @apply flex animate-fade-up flex-col gap-3 rounded-xl border border-border bg-surface px-4 py-3.5 shadow-soft sm:flex-row sm:px-5 sm:py-4 sm:items-center sm:justify-between;
+}
+
+@utility entry-date {
+  @apply font-heading text-base font-semibold tabular-nums;
+}
+
+@utility entry-meta {
+  @apply flex flex-wrap gap-2;
+}
+
+@utility pill {
+  @apply inline-flex items-center gap-1.5 rounded-full bg-sunken px-3 py-1 text-sm text-ink-muted;
+
+  & b {
+    @apply font-medium text-ink capitalize;
+  }
+}
+
+@utility field-legend {
+  @apply mb-2 text-sm font-medium text-ink;
+}
+
+@utility choice-input {
+  @apply sr-only;
+}
+
+@utility u1 {
+  @apply flex flex-col items-center;
+}
